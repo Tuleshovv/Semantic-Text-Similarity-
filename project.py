@@ -76,7 +76,7 @@ def compute_metrics(df, sim_col):
     }
 
 # ======================================================
-#  1️⃣  Ручной ввод
+#  1️⃣ Ручной ввод
 # ======================================================
 st.subheader("1️⃣ Ввод предложений вручную")
 
@@ -87,7 +87,8 @@ models_manual = st.multiselect(
     "Выберите модели (макс. 2):",
     models_available,
     default=["MiniLM"],
-    max_selections=2
+    max_selections=2,
+    key="manual_models"
 )
 
 if st.button("Сравнить вручную"):
@@ -107,7 +108,7 @@ if st.button("Сравнить вручную"):
             st.write(f"**{name}** → {sim:.3f}")
 
 # ======================================================
-#  2️⃣  CSV
+#  2️⃣ CSV
 # ======================================================
 st.subheader("2️⃣ Загрузка CSV")
 uploaded_file = st.file_uploader("Выберите CSV файл", type="csv")
@@ -128,7 +129,8 @@ if uploaded_file:
         "Выберите модели (макс. 2):",
         models_available,
         default=["MiniLM"],
-        max_selections=2
+        max_selections=2,
+        key="csv_models"
     )
 
     if st.button("Вычислить для CSV"):
@@ -152,7 +154,7 @@ if uploaded_file:
         st.success("Результаты сохранены → data/results.csv")
 
 # ======================================================
-#  3️⃣  HuggingFace датасеты
+#  3️⃣ HuggingFace датасеты
 # ======================================================
 st.subheader("3️⃣ HuggingFace датасеты")
 
@@ -166,7 +168,8 @@ models_hf = st.multiselect(
     "Выберите модели (макс. 2):",
     models_available,
     default=["MiniLM"],
-    max_selections=2
+    max_selections=2,
+    key="hf_models"
 )
 
 max_rows_hf = st.number_input(
@@ -226,5 +229,4 @@ if st.button("Загрузить и анализировать"):
 
     except Exception as e:
         st.error(f"Ошибка загрузки датасета: {e}")
-
 
