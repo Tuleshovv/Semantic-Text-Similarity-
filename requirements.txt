@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+datasets
+sentence-transformers
+torch
+scipy
+
+
+
+
+
