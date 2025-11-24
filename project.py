@@ -131,7 +131,7 @@ if st.button("Загрузить и проанализировать датас�
             df = data["validation"].to_pandas()
             df.rename(columns={"question1":"sentence1","question2":"sentence2","label":"score"}, inplace=True)
         else:  # RuSTS
-            data = load_dataset("ai-forever/ru-sts")
+           data = load_dataset("ai-forever/ru-stsbenchmark-sts")
             df = pd.DataFrame(data["test"])
             df.rename(columns={"sentence1":"sentence1","sentence2":"sentence2","similarity":"score"}, inplace=True)
 
@@ -155,4 +155,5 @@ if st.button("Загрузить и проанализировать датас�
 
     except Exception as e:
         st.error(f"Ошибка при загрузке датасета: {e}")
+
 
